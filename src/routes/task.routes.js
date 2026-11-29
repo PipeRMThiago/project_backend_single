@@ -11,7 +11,7 @@ taskRouter.get("/", taskController.listarTask);
 taskRouter.get('/:id', taskController.obtenerTask);
 // taskRouter.post("/", isAuthenticated, taskController.create);
 // taskRouter.patch("/:id", isAuthenticated, taskController.update);
-// taskRouter.delete("/:id", isAuthenticated, taskController.remove);
+taskRouter.delete("/:id", isAuthenticated, taskController.removeTask);
 
 // Soluciones
 // taskRouter.post("/:id/solutions", isAuthenticated, solutionController.create);

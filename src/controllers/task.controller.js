@@ -1,5 +1,6 @@
 import taskRepository from "../repositories/task.repository.js";
 import mongoose from "mongoose";
+import { isOwnerOrAdmin } from "../utils/permissions.js";
 
 
 //LISTAR TAREAS
@@ -49,7 +50,7 @@ console.log(task);
 //BORRAR TAREAS 
 
 const removeTask = async (req, res) => {
-  const task = await getBugById(req.params.id);
+  const task = await taskRepository.obtenerTaskPorId(req.params.id);
   if (!task) {
     throw new HttpError(404, "Esa tarea no existe");
   }
@@ -57,7 +58,7 @@ const removeTask = async (req, res) => {
     throw new HttpError(403, "Solo el autor un admin pueden borrar esta tarea");
   }
 
-  await deleteBug(bug);
+  await taskRepository.deleteTask(task);
   res.json({ message: "Tarea eliminada de la lista de tareas" });
 };
 
