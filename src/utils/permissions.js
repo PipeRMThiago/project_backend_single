@@ -14,7 +14,7 @@
  * @param {Object|string} authorId - El id del autor, como ObjectId o como string
  * @returns {boolean} true si son el mismo usuario
  * @example
- * isOwner(req.user, bug.author)          // un bug
+ * isOwner(req.user, task.author)          // un task
  * isOwner(req.user, solution.author.id)  // una solución
  */
 export function isOwner(user, authorId) {
