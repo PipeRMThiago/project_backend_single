@@ -106,4 +106,6 @@ const me = async (req, res) => {
   res.json({ data: user });
 };
 
-export default { register, login, logout, me };
+
+
+export default { register, login, logout, me};

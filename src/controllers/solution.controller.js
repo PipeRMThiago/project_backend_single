@@ -4,7 +4,7 @@ import { isOwnerOrAdmin } from "../utils/permissions.js";
 import { HttpError } from "../utils/HttpError.js";
 
 /**
- * Añade una solución a un bug. POST /api/bugs/:id/solutions
+ * Añade una solución a un bug. POST /api/task/:id/solutions
  *
  * Cualquier usuario puede, también el autor del bug. El autor de la solución se copia del token.
  *
@@ -33,7 +33,7 @@ const create = async (req, res) => {
 
 /**
  * Borra una solución: solo su autor o un admin (no el autor del bug).
- * DELETE /api/bugs/:id/solutions/:solutionId
+ * DELETE /api/task/:id/solutions/:solutionId
  *
  * @param {Object} req - params.id (bug) y params.solutionId
  * @param {Object} res - 200 con el bug actualizado
@@ -62,7 +62,7 @@ const remove = async (req, res) => {
 };
 
 /**
- * Verifica o desverifica una solución. PATCH /api/bugs/:id/solutions/:solutionId/verify
+ * Verifica o desverifica una solución. PATCH /api/task/:id/solutions/:solutionId/verify
  *
  * Solo admin: lo comprueba el middleware isAdmin en la ruta, no este controlador.
  *

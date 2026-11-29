@@ -45,7 +45,7 @@ export const errorHandler = (err, req, res, next) => {
     return;
   }
 
-  // 3. Id mal formado (por ejemplo /api/bugs/patata) → 400
+  // 3. Id mal formado (por ejemplo /api/task/patata) → 400
   if (err instanceof mongoose.Error.CastError) {
     res.status(400).json({ error: `"${err.value}" no es un id válido` });
     return;
