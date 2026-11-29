@@ -11,6 +11,7 @@ apiRouter.get("/ping", (req, res) => {
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/task", taskRouter);
+apiRouter.use('login', taskRouter);
 
 
 export default apiRouter;
