@@ -1,6 +1,9 @@
 import taskRepository from "../repositories/task.repository.js";
 import mongoose from "mongoose";
 
+
+//LISTAR TAREAS
+
 const listarTask = async (req, res) => {
     try {
         const task = await taskRepository.listarTask();
@@ -19,6 +22,8 @@ const listarTask = async (req, res) => {
         });
     }
 };
+
+//OBTENER TAREAS POR ID
 
 export const obtenerTask = async (req, res) => {
   try {
@@ -41,4 +46,22 @@ console.log(task);
   }
 };
 
-export default {listarTask, obtenerTask};
+//BORRAR TAREAS 
+
+const removeTask = async (req, res) => {
+  const task = await getBugById(req.params.id);
+  if (!task) {
+    throw new HttpError(404, "Esa tarea no existe");
+  }
+  if (!isOwnerOrAdmin(req.user, task.author)) {
+    throw new HttpError(403, "Solo el autor un admin pueden borrar esta tarea");
+  }
+
+  await deleteBug(bug);
+  res.json({ message: "Tarea eliminada de la lista de tareas" });
+};
+
+
+
+
+export default {listarTask, obtenerTask, removeTask};

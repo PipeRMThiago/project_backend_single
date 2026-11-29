@@ -2,7 +2,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { createUser, getUserByEmail, getUserById } from "../repositories/user.repository.js";
  import { env } from "../config/env.js";
-// import { HttpError } from "../utils/HttpError.js";
+import { HttpError } from "../utils/HttpError.js";
 
 // Opciones de la cookie del token (las mismas al crearla y al borrarla)
 const TOKEN_COOKIE_OPTIONS = {
