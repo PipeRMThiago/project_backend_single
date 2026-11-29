@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
-// import { HttpError } from "../utils/HttpError.js";
+import { HttpError } from "../utils/HttpError.js";
 
 /**
  * Busca el token en la petición. Se admiten dos formas:

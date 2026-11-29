@@ -7,12 +7,16 @@ const listarTask = async () => {
 };
 
 const obtenerTaskPorId = async (id) => {
-    console.log(id);
     
   return await taskModel.findById(id);
 };
 
+const removeTask = async (id) => {
+    return await taskModel.deleteOne();
+}
+
 export default {
     listarTask,
-    obtenerTaskPorId
+    obtenerTaskPorId,
+    removeTask
 }

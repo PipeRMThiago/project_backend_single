@@ -1,26 +1,3 @@
-/* import { env } from "./config/env.js"; // lo primero: carga y valida el .env (si falta algo, no arranca)
-import express from "express";
-import router from "./routes/router.js";
-import connectDB from "./config/db.js";
-
-const app = express();
-
-app.use(express.json());
-app.use(express.urlencoded());
-
-app.use("/api",router);
-
-// Primero la base de datos; si falla, connectDB detiene la aplicación
-await connectDB();
-
-
-app.listen(3001,()=>{
-    console.log("app en marcha en el puerto 3001");
-})
-
- */
-
-
 import { env } from "./config/env.js"; // lo primero: carga y valida el .env (si falta algo, no arranca)
 import express from "express";
 import cors from "cors";
